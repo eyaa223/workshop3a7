@@ -1,6 +1,16 @@
 
 <h1>Liste des Patients</h1>
 
+{% if user.is_authenticated %}
+    <p>Bienvenue {{ user.username }}</p>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Déconnexion</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}">Se connecter</a>
+{% endif %}
+
 <table border="1">
     <thead>
         <tr>

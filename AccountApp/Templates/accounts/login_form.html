@@ -1,0 +1,32 @@
+<h1>Connexion</h1>
+
+{% if user.is_authenticated %}
+    <p>Vous êtes déjà connecté(e) en tant que <strong>{{ user.username }}</strong>.</p>
+{% else %}
+
+    {% if form.non_field_errors %}
+        <div style="color: red;">
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <p>
+                {{ field.label_tag }}
+                {{ field }}
+                {% for error in field.errors %}
+                    <span style="color: red;">{{ error }}</span>
+                {% endfor %}
+            </p>
+        {% endfor %}
+
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit">Se connecter</button>
+    </form>
+
+{% endif %}
