@@ -12,7 +12,7 @@ class AppointmentForm(forms.ModelForm):
            
         }
         widgets = {
-            'appointment_date': forms.DateTimeInput(attrs={'type': 'datetime'} , format='%Y-%m-%d'),
+            'appointment_date': forms.DateTimeInput(attrs={'type': 'datetime-local'} , format='%Y-%m-%d %H:%M'),
             'reason': forms.Textarea(attrs={'rows': 4}),
             'status': forms.Select(),
             
