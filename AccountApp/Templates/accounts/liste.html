@@ -1,8 +1,33 @@
-<h1>Liste des Médecins</h1>
-<ul>
-    {% for d in doctors %}
-    <li>
-        <a href="{% url 'detaildoctor' d.pk %}">{{ d.first_name }} {{ d.last_name }}</a>
-    </li>
-    {% endfor %}
-</ul>
+
+<h1>Liste des docteurs</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom d'utilisateur</th>
+            <th>Numéro de licence</th>
+            <th>Téléphone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ d.username }}</td>
+            <td>{{ d.licence_number }}</td>
+            <td>{{ d.phone }}</td>
+          
+            <td>
+                <a href="{% url 'detaildoctor' d.pk %}">Détails</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Aucun docteur trouvé.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

@@ -1,0 +1,17 @@
+<h1>Êtes-vous sûr(e) de vouloir supprimer ce rendez-vous ?</h1>
+
+<ul>
+    <li><strong>Patient :</strong> {{ object.patient.username }}</li>
+    <li><strong>Médecin :</strong> {{ object.doctor.username }}</li>
+    <li><strong>Date :</strong> {{ object.appointment_date|date:"d/m/Y H:i" }}</li>
+    <li><strong>Motif :</strong> {{ object.reason }}</li>
+    <li><strong>Statut :</strong> {{ object.get_status_display }}</li>
+</ul>
+
+<p style="color: red;">Cette action est irréversible.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Oui, supprimer</button>
+    <a href="{% url 'listrendezvousByPatient' object.patient.pk %}">Non, annuler</a>
+</form>
